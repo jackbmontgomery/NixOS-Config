@@ -9,7 +9,31 @@
   host = osConfig.networking.hostName;
   flake = "~/nixos-config";
   c = config.lib.stylix.colors.withHashtag;
+
+  # Rebuild workflow (after gist.github.com/0atman/1a5133b842f929ba4c1e195ee67599d5):
+  # pull -> stage -> build -> commit and push only if the build succeeded.
+  # main therefore only contains configurations that actually built, and the
+  # other machine picks them up on its next nrebuild. Staging happens BEFORE
+  # the build because flakes only see git-tracked files.
+  nrebuild = pkgs.writeShellScriptBin "nrebuild" ''
+    set -e
+    cd "$HOME/nixos-config"
+
+    git pull --rebase --autostash
+    git add -A
+    git diff --cached --stat
+
+    sudo nixos-rebuild switch --flake .#${host}
+
+    if ! git diff --cached --quiet; then
+        gen="$(readlink /nix/var/nix/profiles/system | grep -o '[0-9]\+')"
+        git commit -m "${host}: generation $gen"
+    fi
+    git push || echo "nrebuild: push failed (offline?); it will go with the next rebuild"
+  '';
 in {
+  home.packages = [nrebuild];
+
   programs.kitty = {
     enable = true;
 
@@ -65,10 +89,8 @@ in {
     shellAliases = {
       trash = "trash-put";
 
-      # NixOS. nrebuild pulls first so both machines stay on the same source;
-      # push after committing.
-      nrebuild = "cd ${flake} && git pull --rebase --autostash; sudo nixos-rebuild switch --flake ${flake}#${host}";
-      nupdate = "cd ${flake} && nix flake update && sudo nixos-rebuild switch --flake ${flake}#${host}";
+      # NixOS (nrebuild itself is the script defined above)
+      nupdate = "cd ${flake} && nix flake update && nrebuild";
       ncheck = "cd ${flake} && nix flake check";
       ngc = "sudo nix-collect-garbage --delete-older-than 7d";
 
