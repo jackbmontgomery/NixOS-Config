@@ -66,9 +66,24 @@ in {
   };
   services = {
     blueman.enable = true;
-    tailscale.enable = true;
-    openssh.enable = true;
+    tailscale = {
+      enable = true;
+      useRoutingFeatures = "client";
+      openFirewall = true;
+      extraSetFlags = ["--ssh"];
+    };
   };
+
+  programs.mosh = {
+    enable = true;
+    openFirewall = false;
+  };
+  networking.firewall.interfaces.tailscale0.allowedUDPPortRanges = [
+    {
+      from = 60000;
+      to = 61000;
+    }
+  ];
 
   environment.systemPackages = [pkgs.iw];
 }

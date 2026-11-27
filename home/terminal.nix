@@ -4,6 +4,7 @@
   pkgs,
   lib,
   osConfig,
+  isLaptop,
   ...
 }: let
   host = osConfig.networking.hostName;
@@ -94,27 +95,31 @@ in {
         ];
       };
 
-      shellAliases = {
-        trash = "trash-put";
+      shellAliases =
+        {
+          trash = "trash-put";
 
-        # NixOS (nrebuild itself is the script defined above)
-        nupdate = "cd ${flake} && nix flake update && nrebuild";
-        ncheck = "cd ${flake} && nix flake check";
-        ngc = "sudo nix-collect-garbage --delete-older-than 7d";
+          # NixOS (nrebuild itself is the script defined above)
+          nupdate = "cd ${flake} && nix flake update && nrebuild";
+          ncheck = "cd ${flake} && nix flake check";
+          ngc = "sudo nix-collect-garbage --delete-older-than 7d";
 
-        # Git
-        gs = "git status";
-        ga = "git add .";
-        gc = "git commit -m";
-        gp = "git push";
-        gl = "git log --oneline -10";
-        gd = "git diff";
+          # Git
+          gs = "git status";
+          ga = "git add .";
+          gc = "git commit -m";
+          gp = "git push";
+          gl = "git log --oneline -10";
+          gd = "git diff";
 
-        # Python
-        sp = "source .venv/bin/activate";
-        py = "python3";
-        pdf = "zathura";
-      };
+          # Python
+          sp = "source .venv/bin/activate";
+          py = "python3";
+          pdf = "zathura";
+        }
+        // lib.optionalAttrs isLaptop {
+          dt = "mosh desktop -- tmux new-session -A -s default";
+        };
     };
 
     tmux = {
