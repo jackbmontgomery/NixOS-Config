@@ -16,6 +16,18 @@
     cd "$HOME/NixOS-Config"
 
     git pull --rebase --autostash
+
+    if git grep -qI '^<<<<<<<' -- . 2>/dev/null; then
+        echo "nrebuild: unresolved conflict markers in:" >&2
+        git grep -lI '^<<<<<<<' -- . >&2
+        echo "Resolve by hand, then 'git stash drop', then rerun." >&2
+        exit 1
+    fi
+
+    if git stash list | grep -q autostash; then
+        echo "nrebuild: note: leftover autostash entry; 'git stash drop' once happy." >&2
+    fi
+
     git add -A
     git --no-pager diff --cached --stat
 
@@ -130,7 +142,7 @@ in {
           plugin = continuum;
           extraConfig = ''
             set -g status-right ""
-            # set -g @continuum-restore 'on'
+            set -g @continuum-restore 'on'
           '';
         }
       ];

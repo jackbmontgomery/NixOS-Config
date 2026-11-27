@@ -11,10 +11,6 @@ result-*
 # Home Manager backups
 *.backup
 
-# Direnv
-.direnv/
-.envrc
-
 # Misc
 .DS_Store
 *.log
