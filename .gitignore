@@ -1,0 +1,20 @@
+# Build results
+result
+result-*
+
+# Editor backups
+*.swp
+*.swo
+*~
+*.bak
+
+# Home Manager backups
+*.backup
+
+# Direnv
+.direnv/
+.envrc
+
+# Misc
+.DS_Store
+*.log
