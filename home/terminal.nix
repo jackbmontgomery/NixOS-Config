@@ -76,11 +76,17 @@ in {
         {
           name = "aphrodite";
           file = "aphrodite.zsh-theme";
-          src = pkgs.fetchFromGitHub {
-            owner = "win0err";
-            repo = "aphrodite-terminal-theme";
-            rev = "master";
-            sha256 = "sha256-PN/UUvpYNxLDV8xrs4A+OILqhxokbajCMUkIRoQO0oE=";
+          # [ssh] tag dropped: the prompt's hostname already says where a
+          # shell runs, and tmux panes keep SSH_CONNECTION from whichever
+          # client created them, so the tag goes stale anyway.
+          src = pkgs.applyPatches {
+            src = pkgs.fetchFromGitHub {
+              owner = "win0err";
+              repo = "aphrodite-terminal-theme";
+              rev = "master";
+              sha256 = "sha256-PN/UUvpYNxLDV8xrs4A+OILqhxokbajCMUkIRoQO0oE=";
+            };
+            postPatch = "sed -i '/SSH_CONNECTION/d' aphrodite.zsh-theme";
           };
         }
       ];
