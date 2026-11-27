@@ -1,6 +1,7 @@
 # GUI applications: browser and notes
 {
   pkgs,
+  lib,
   inputs,
   ...
 }: {
@@ -109,6 +110,22 @@
   };
 
   stylix.targets.zen-browser.profileNames = ["default"];
+
+  # Zotero doesn't support a declarative extension install, so drop the
+  # (hand-modified) zotero-vim-plus xpi straight into the active profile's
+  # extensions dir, same way Zotero loads any manually-placed xpi.
+  home.activation.installZoteroVimPlus = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    profilesIni="$HOME/.zotero/zotero/profiles.ini"
+    if [ -f "$profilesIni" ]; then
+      profilePath=$(${pkgs.gawk}/bin/awk -F= '/^Path=/{print $2; exit}' "$profilesIni")
+      if [ -n "$profilePath" ]; then
+        extDir="$HOME/.zotero/zotero/$profilePath/extensions"
+        $DRY_RUN_CMD mkdir -p "$extDir"
+        $DRY_RUN_CMD cp -f ${./files/zotero-vim-plus.xpi} "$extDir/zotero-vim-plus@zotero-vim.xpi"
+      fi
+    fi
+  '';
+
   home = {
     file = {
       "Obsidian/.obsidian.init.lua".text = ''
