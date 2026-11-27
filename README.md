@@ -1,5 +1,10 @@
 # NixOS-Config
 
+Personal NixOS configuration files
+
+This is based on the NixOS-Config from
+[poligle](https://github.com/poligle/Nihil-Shell)
+
 ## Layout
 
 ```text
