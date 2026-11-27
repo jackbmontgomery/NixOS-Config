@@ -7,17 +7,13 @@
   ...
 }: let
   host = osConfig.networking.hostName;
-  flake = "~/nixos-config";
+  flake = "~/NixOS-Config";
   c = config.lib.stylix.colors.withHashtag;
 
-  # Rebuild workflow (after gist.github.com/0atman/1a5133b842f929ba4c1e195ee67599d5):
-  # pull -> stage -> build -> commit and push only if the build succeeded.
-  # main therefore only contains configurations that actually built, and the
-  # other machine picks them up on its next nrebuild. Staging happens BEFORE
-  # the build because flakes only see git-tracked files.
+  # Rebuild workflow after gist.github.com/0atman/1a5133b842f929ba4c1e195ee67599d5
   nrebuild = pkgs.writeShellScriptBin "nrebuild" ''
     set -e
-    cd "$HOME/nixos-config"
+    cd "$HOME/NixOS-Config"
 
     git pull --rebase --autostash
     git add -A
@@ -32,7 +28,8 @@
     git push || echo "nrebuild: push failed (offline?); it will go with the next rebuild"
   '';
 in {
-  home.packages = [nrebuild];
+  # trash-cli backs the `trash` alias below
+  home.packages = [nrebuild pkgs.trash-cli];
 
   programs.kitty = {
     enable = true;

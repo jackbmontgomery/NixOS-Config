@@ -4,8 +4,6 @@
     ../../modules
   ];
 
-  # RTX 5070 (Blackwell): no proprietary kernel module exists, open is mandatory.
-  # The AMD iGPU drives the displays; the dGPU is for compute.
   services.xserver.videoDrivers = ["amdgpu" "nvidia"];
   hardware.nvidia = {
     open = true;

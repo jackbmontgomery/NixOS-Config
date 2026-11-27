@@ -33,8 +33,8 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-  # ThinkPad micmute LED: writable by the user session so mic-led-sync (home)
-  # can mirror the mute state
+
+  # ThinkPad micmute LED
   services.udev.extraRules = lib.mkIf isLaptop ''
     ACTION=="add", SUBSYSTEM=="leds", KERNEL=="platform::micmute", RUN+="${pkgs.coreutils}/bin/chgrp input /sys/class/leds/%k/brightness", RUN+="${pkgs.coreutils}/bin/chmod g+w /sys/class/leds/%k/brightness"
   '';
@@ -52,7 +52,4 @@
 
   services.libinput.enable = true;
   hardware.graphics.enable = true;
-
-  # Polkit agent, autostarted by Hyprland
-  environment.systemPackages = [pkgs.lxqt.lxqt-policykit];
 }

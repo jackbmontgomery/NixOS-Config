@@ -25,7 +25,12 @@
     exec ${pkgs.wofi}/bin/wofi --show drun
   '';
 in {
-  home.packages = [wofi-open];
+  # sound-theme-freedesktop provides the event sounds enabled in the GTK
+  # config below
+  home.packages = [
+    wofi-open
+    pkgs.sound-theme-freedesktop
+  ];
 
   gtk = {
     enable = true;

@@ -46,9 +46,6 @@
     nvf,
     ...
   }: let
-    # isLaptop is the single machine switch. Modules that differ between the
-    # two hosts take it as an argument and condition in place, so reading a
-    # module tells you exactly what each machine gets.
     mkHost = hostName: {isLaptop ? false}:
       nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

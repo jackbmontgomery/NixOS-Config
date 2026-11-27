@@ -6,7 +6,6 @@
   isLaptop,
   ...
 }: let
-  # Mirrors the ThinkPad micmute LED to the actual mute state
   mic-led-sync = pkgs.writeShellScriptBin "mic-led-sync" ''
     set -euo pipefail
     LED="/sys/class/leds/platform::micmute/brightness"
@@ -27,7 +26,15 @@
     fi
   '';
 in {
-  home.packages = lib.optionals isLaptop [mic-led-sync];
+  home.packages =
+    [
+      pkgs.playerctl # media key binds
+      pkgs.lxqt.lxqt-policykit # polkit agent, autostarted on hyprland.start
+    ]
+    ++ lib.optionals isLaptop [
+      pkgs.brightnessctl # brightness key binds + hypridle dimming
+      mic-led-sync
+    ];
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -57,8 +64,6 @@ in {
         px = n: toString (n * resizeStep);
       in ''hl.dsp.window.resize({ x = ${px x}, y = ${px y}, relative = true })'';
 
-      # Volume commands; raising/lowering unmutes first so it always has an
-      # audible effect
       sink = "@DEFAULT_AUDIO_SINK@";
       volumeUp = "sh -c 'wpctl set-mute ${sink} 0; wpctl set-volume -l 1 ${sink} 5%+'";
       volumeDown = "sh -c 'wpctl set-mute ${sink} 0; wpctl set-volume ${sink} 5%-'";
@@ -161,16 +166,11 @@ in {
       input = { kb_layout = "us", kb_variant = "", ${lib.optionalString isLaptop ''kb_model = "thinkpad",''} follow_mouse = 1, sensitivity = 0, natural_scroll = true, touchpad = { natural_scroll = true } }
       })
 
-      ${lib.optionalString isLaptop ''
-        hl.device({
-            name = "synps/2-synaptics-touchpad",
-            sensitivity = 0.7,
-        })
-      ''}
+      hl.device({
+          name = "synps/2-synaptics-touchpad",
+          sensitivity = 0.7,
+      })
 
-      -- JLab GO Keys external keyboard: swap left Alt/Win to match the
-      -- ThinkPad bottom row (right-hand side is remapped via udev hwdb).
-      -- Device-scoped, so harmless when the keyboard isn't attached.
       hl.device({
           name = "yichip-jlab-go-keys",
           kb_options = "altwin:swap_lalt_lwin",
@@ -206,8 +206,6 @@ in {
     '';
   };
 
-  # Idle ladder. Laptop: dim -> lock -> screen off -> suspend.
-  # Desktop: lock -> screen off, but never suspend (long jobs keep running).
   services.hypridle = {
     enable = true;
 

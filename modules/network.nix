@@ -14,7 +14,6 @@
 in {
   networking.networkmanager = {
     enable = true;
-    # On mains power, powersave only buys dropped 5 GHz links.
     wifi.powersave = isLaptop;
     logLevel = "INFO";
 
@@ -65,10 +64,11 @@ in {
     enable = true;
     powerOnBoot = true;
   };
-  services.blueman.enable = true;
-
-  services.tailscale.enable = true;
-  services.openssh.enable = true;
+  services = {
+    blueman.enable = true;
+    tailscale.enable = true;
+    openssh.enable = true;
+  };
 
   environment.systemPackages = [pkgs.iw];
 }

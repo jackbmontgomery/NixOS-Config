@@ -36,8 +36,6 @@ in {
         margin-top = 5;
         margin-left = 5;
         margin-right = 5;
-        # The third slot in the system cluster is the machine's scarce
-        # resource: battery on the laptop, GPU on the desktop
         modules-left =
           [
             "cpu"
@@ -115,13 +113,13 @@ in {
 
         cpu = {
           interval = 2;
-          format = "  {usage}%";
+          format = "  {usage}%";
         };
 
         memory = {
           interval = 2;
-          format = "   {}%";
-          format-alt = "   {used} GiB";
+          format = "   {}%";
+          format-alt = "   {used} GiB";
         };
 
         network = {
@@ -183,10 +181,6 @@ in {
         };
       };
     };
-    # Modules are visually clustered into pills: each cluster has a left end,
-    # optional middles, and a right end. Which module sits at an end differs
-    # between laptop and desktop (battery/backlight close their clusters on
-    # the laptop).
     style = let
       pillLeft = ''
         border-radius: 0.5rem 0 0 0.5rem;

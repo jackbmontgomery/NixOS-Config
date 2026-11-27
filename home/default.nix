@@ -27,9 +27,15 @@
     libnotify
     hyprshot
     hyprpicker
+    wl-clipboard
+    wev
     # Tools
     zotero
     ripgrep
+    btop
+    fastfetch
+    tree
+    unzip
     speedtest-go
     ffmpeg
     pandoc

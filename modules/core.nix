@@ -16,6 +16,7 @@
       options = "--delete-older-than 7d";
     };
   };
+
   systemd.timers.nix-gc.timerConfig.Persistent = true;
   nixpkgs.config.allowUnfree = true;
 
@@ -25,7 +26,33 @@
     font = "Lat2-Terminus16";
     useXkbConfig = true;
   };
-  services.xserver.xkb.layout = "us";
+  services = {
+    xserver.xkb.layout = "us";
+
+    # ThinkPad fingerprint reader: unlock sudo and hyprlock with a touch
+    fprintd.enable = isLaptop;
+    udev.extraRules = lib.mkIf isLaptop ''
+      # Keep the fingerprint reader powered
+      ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="06cb", ATTR{idProduct}=="00f9", TEST=="power/control", ATTR{power/control}="on"
+    '';
+
+    # Close the lid
+    logind.settings.Login = lib.mkIf isLaptop {
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchExternalPower = "suspend";
+      HandleLidSwitchDocked = "ignore";
+    };
+
+    # YICHIP JLab GO Keys external keyboard: right Win -> right Alt, right Alt ->
+    # right Ctrl, so the bottom row matches the ThinkPad layout (left Alt/Win
+    # swap is handled via Hyprland kb_options). Keyed to the device, so it is
+    # inert unless that keyboard is plugged in.
+    udev.extraHwdb = ''
+      evdev:input:b0003v145Fp02FC*
+       KEYBOARD_KEY_700e7=rightalt
+       KEYBOARD_KEY_700e6=rightctrl
+    '';
+  };
 
   users.users.jbm = {
     isNormalUser = true;
@@ -38,70 +65,39 @@
       "input"
     ];
   };
-
-  # ThinkPad fingerprint reader: unlock sudo and hyprlock with a touch
-  services.fprintd.enable = isLaptop;
   security.pam.services = lib.mkIf isLaptop {
     sudo.fprintAuth = true;
     hyprlock.fprintAuth = true;
   };
-  services.udev.extraRules = lib.mkIf isLaptop ''
-    # Keep the fingerprint reader powered
-    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="06cb", ATTR{idProduct}=="00f9", TEST=="power/control", ATTR{power/control}="on"
-  '';
-
-  # Close the lid, suspend (laptop only)
-  services.logind.settings.Login = lib.mkIf isLaptop {
-    HandleLidSwitch = "suspend";
-    HandleLidSwitchExternalPower = "suspend";
-    HandleLidSwitchDocked = "ignore";
-  };
-
-  programs.zsh.enable = true;
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      stdenv.cc.cc.lib
-      zlib
-      libx11
-      wayland
-    ];
+  programs = {
+    zsh.enable = true;
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc.lib
+        zlib
+        libx11
+        wayland
+      ];
+    };
   };
 
   zramSwap.enable = true;
 
-  # YICHIP JLab GO Keys external keyboard: right Win -> right Alt, right Alt ->
-  # right Ctrl, so the bottom row matches the ThinkPad layout (left Alt/Win
-  # swap is handled via Hyprland kb_options). Keyed to the device, so it is
-  # inert unless that keyboard is plugged in.
-  services.udev.extraHwdb = ''
-    evdev:input:b0003v145Fp02FC*
-     KEYBOARD_KEY_700e7=rightalt
-     KEYBOARD_KEY_700e6=rightctrl
-  '';
-
   environment = {
     localBinInPath = true;
+    # Only what root needs with no user session: a rescue editor, git for
+    # `sudo nixos-rebuild` to read the flake, a fetch tool, and root-only
+    # diagnostics. Everything user-facing is home-manager's (home/).
     systemPackages = with pkgs; [
-      wev
-      wget
-      git
-      unzip
-      tree
-      fastfetch
-      btop
-      brightnessctl
-      playerctl
-      trash-cli
-      sound-theme-freedesktop
-      wl-clipboard
       vim
+      git
+      wget
       tcpdump
-      julia-bin
     ];
   };
 

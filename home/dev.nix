@@ -9,6 +9,7 @@
     (pkgs.python3.withPackages (ps: [
       ps.dbus-python
     ]))
+    pkgs.julia-bin
     pkgs.presenterm
   ];
 
@@ -104,7 +105,7 @@
     $clean_ext = "bbl synctex.gz run.xml %R-blx.bib";
   '';
 
-  # PDF viewer, wired into the LaTeX synctex loop
+  # PDF viewer for latex usage
   programs.zathura = {
     enable = true;
 
