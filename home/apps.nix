@@ -122,7 +122,11 @@
         extDir="$HOME/.zotero/zotero/$profilePath/extensions"
         $DRY_RUN_CMD mkdir -p "$extDir"
         $DRY_RUN_CMD cp -f ${./files/zotero-vim-plus.xpi} "$extDir/zotero-vim-plus@zotero-vim.xpi"
+      else
+        echo "zotero-vim-plus: profiles.ini has no Path=, skipping install" >&2
       fi
+    else
+      echo "zotero-vim-plus: no Zotero profile yet ($profilesIni missing) - launch Zotero once, then rebuild again to install the plugin" >&2
     fi
   '';
 
