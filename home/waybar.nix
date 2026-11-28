@@ -12,7 +12,6 @@
         nmcli radio wifi on
     fi
   '';
-
   mic-status = pkgs.writeShellScript "mic-status" ''
     wpctl get-volume @DEFAULT_AUDIO_SOURCE@ \
         | awk '{ if ($0 ~ /MUTED/) print "󰍭  Muted"; else printf "󰍬 %d%%", int($2*100) }'
@@ -87,9 +86,9 @@ in {
           format = "{icon}   {volume}%";
           format-muted = "󰝟 Muted";
           format-icons = [
-            ""
-            ""
-            ""
+            ""
+            ""
+            ""
           ];
           on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           on-click-right = "pavucontrol";
