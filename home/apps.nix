@@ -111,9 +111,9 @@
 
   stylix.targets.zen-browser.profileNames = ["default"];
 
-  # Zotero doesn't support a declarative extension install, so drop the
-  # (hand-modified) zotero-vim-plus xpi straight into the active profile's
-  # extensions dir, same way Zotero loads any manually-placed xpi.
+  # Zotero doesn't support a declarative extension install, so place
+  # zotero-vim-plus xpi into the active profile's extensions
+  # dir.
   home.activation.installZoteroVimPlus = lib.hm.dag.entryAfter ["writeBoundary"] ''
     profilesIni="$HOME/.zotero/zotero/profiles.ini"
     if [ -f "$profilesIni" ]; then

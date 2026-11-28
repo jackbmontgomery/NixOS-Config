@@ -1,4 +1,4 @@
-# Terminal stack: kitty, zsh, tmux, git
+# Terminal: kitty, zsh, tmux, git
 {
   config,
   pkgs,
@@ -76,9 +76,7 @@ in {
         {
           name = "aphrodite";
           file = "aphrodite.zsh-theme";
-          # [ssh] tag dropped: the prompt's hostname already says where a
-          # shell runs, and tmux panes keep SSH_CONNECTION from whichever
-          # client created them, so the tag goes stale anyway.
+          # [ssh] tag dropped
           src = pkgs.applyPatches {
             src = pkgs.fetchFromGitHub {
               owner = "win0err";
@@ -105,7 +103,6 @@ in {
         {
           trash = "trash-put";
 
-          # NixOS (nrebuild itself is the script defined above)
           nupdate = "cd ${flake} && nix flake update && nrebuild";
           ncheck = "cd ${flake} && nix flake check";
           ngc = "sudo nix-collect-garbage --delete-older-than 7d";

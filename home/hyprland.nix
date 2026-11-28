@@ -1,4 +1,4 @@
-# Hyprland, plus its idle daemon (hypridle) and lock screen (hyprlock)
+# Hyprland, plus hypridle and hyprlock
 {
   config,
   pkgs,

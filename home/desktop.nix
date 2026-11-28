@@ -1,6 +1,5 @@
-# Desktop environment pieces: theming, notifications, launcher, file manager
-# glue, and launcher-entry cleanup. The window manager itself is hyprland.nix
-# and the bar is waybar.nix.
+# Desktop environment: theming, notifications, launcher, file manager
+# and launcher-entry
 {
   config,
   pkgs,
@@ -25,8 +24,6 @@
     exec ${pkgs.wofi}/bin/wofi --show drun
   '';
 in {
-  # sound-theme-freedesktop provides the event sounds enabled in the GTK
-  # config below
   home.packages = [
     wofi-open
     pkgs.sound-theme-freedesktop
@@ -203,58 +200,58 @@ in {
       }
     '';
   };
+  xdg = {
+    dataFile."xfce4/helpers/kitty.desktop".text = ''
+      [Desktop Entry]
+      Version=1.0
+      Type=X-XFCE-Helper
+      Encoding=UTF-8
+      NoDisplay=true
+      Name=Kitty
+      Icon=kitty
+      X-XFCE-Category=TerminalEmulator
+      X-XFCE-Binaries=kitty;
+      X-XFCE-Commands=kitty;
+      X-XFCE-CommandsWithParameter=kitty -e %s;
+    '';
 
-  # Thunar opens kitty as its terminal
-  xdg.dataFile."xfce4/helpers/kitty.desktop".text = ''
-    [Desktop Entry]
-    Version=1.0
-    Type=X-XFCE-Helper
-    Encoding=UTF-8
-    NoDisplay=true
-    Name=Kitty
-    Icon=kitty
-    X-XFCE-Category=TerminalEmulator
-    X-XFCE-Binaries=kitty;
-    X-XFCE-Commands=kitty;
-    X-XFCE-CommandsWithParameter=kitty -e %s;
-  '';
+    configFile."xfce4/helpers.rc".text = ''
+      TerminalEmulator=kitty
+    '';
 
-  xdg.configFile."xfce4/helpers.rc".text = ''
-    TerminalEmulator=kitty
-  '';
+    # Hide unwanted launcher entries by overriding them in the applications
+    # dir (~/.local/share/applications).
+    dataFile = {
+      "applications/kitty-open.desktop" = hidden "kitty URL Launcher";
+      "applications/btop.desktop" = hidden "btop";
+      "applications/org.freedesktop.Xwayland.desktop" = hidden "Xwayland";
+      "applications/xdg-desktop-portal-gtk.desktop" = hidden "Portal";
+      "applications/nixos-manual.desktop" = hidden "NixOS Manual";
+      "applications/uuctl.desktop" = hidden "uuctl";
+      "applications/nvim.desktop" = hidden "Neovim wrapper";
+      "applications/vim.desktop" = hidden "Vim wrapper";
+      "applications/nm-applet.desktop" = hidden "NetworkManager Applet";
+      "applications/nm-connection-editor.desktop" = hidden "Advanced Network Configuration";
+      "applications/blueman-adapters.desktop" = hidden "Bluetooth Adapters";
+      "applications/blueman-manager.desktop" = hidden "Bluetooth Manager";
+      "applications/org.pulseaudio.pavucontrol.desktop" = hidden "Volume Control";
+      "applications/thunar-bulk-rename.desktop" = hidden "Bulk Rename";
+      "applications/thunar-settings.desktop" = hidden "Thunar Preferences";
+      "applications/thunar-volman-settings.desktop" = hidden "Removable Drives and Media";
+      "applications/julia.desktop" = hidden "Julia";
+      "applications/org.pwmt.zathura.desktop" = hidden "Zathura";
 
-  # Hide unwanted launcher entries by overriding them in the user's
-  # applications dir (~/.local/share/applications), which takes precedence.
-  xdg.dataFile = {
-    "applications/kitty-open.desktop" = hidden "kitty URL Launcher";
-    "applications/btop.desktop" = hidden "btop";
-    "applications/org.freedesktop.Xwayland.desktop" = hidden "Xwayland";
-    "applications/xdg-desktop-portal-gtk.desktop" = hidden "Portal";
-    "applications/nixos-manual.desktop" = hidden "NixOS Manual";
-    "applications/uuctl.desktop" = hidden "uuctl";
-    "applications/nvim.desktop" = hidden "Neovim wrapper";
-    "applications/vim.desktop" = hidden "Vim wrapper";
-    "applications/nm-applet.desktop" = hidden "NetworkManager Applet";
-    "applications/nm-connection-editor.desktop" = hidden "Advanced Network Configuration";
-    "applications/blueman-adapters.desktop" = hidden "Bluetooth Adapters";
-    "applications/blueman-manager.desktop" = hidden "Bluetooth Manager";
-    "applications/org.pulseaudio.pavucontrol.desktop" = hidden "Volume Control";
-    "applications/thunar-bulk-rename.desktop" = hidden "Bulk Rename";
-    "applications/thunar-settings.desktop" = hidden "Thunar Preferences";
-    "applications/thunar-volman-settings.desktop" = hidden "Removable Drives and Media";
-    "applications/julia.desktop" = hidden "Julia";
-    "applications/org.pwmt.zathura.desktop" = hidden "Zathura";
+      # Qt theming tools (pulled in by Stylix)
+      "applications/kvantummanager.desktop" = hidden "Kvantum Manager";
+      "applications/qt5ct.desktop" = hidden "Qt5 Settings";
+      "applications/qt6ct.desktop" = hidden "Qt6 Settings";
 
-    # Qt theming tools (pulled in by Stylix)
-    "applications/kvantummanager.desktop" = hidden "Kvantum Manager";
-    "applications/qt5ct.desktop" = hidden "Qt5 Settings";
-    "applications/qt6ct.desktop" = hidden "Qt6 Settings";
-
-    # KiCad
-    "applications/org.kicad.bitmap2component.desktop" = hidden "KiCad Bitmap2Component";
-    "applications/org.kicad.eeschema.desktop" = hidden "KiCad Eeschema";
-    "applications/org.kicad.gerbview.desktop" = hidden "KiCad Gerbview";
-    "applications/org.kicad.pcbcalculator.desktop" = hidden "KiCad PCB Calculator";
-    "applications/org.kicad.pcbnew.desktop" = hidden "KiCad PCBNew";
+      # KiCad
+      "applications/org.kicad.bitmap2component.desktop" = hidden "KiCad Bitmap2Component";
+      "applications/org.kicad.eeschema.desktop" = hidden "KiCad Eeschema";
+      "applications/org.kicad.gerbview.desktop" = hidden "KiCad Gerbview";
+      "applications/org.kicad.pcbcalculator.desktop" = hidden "KiCad PCB Calculator";
+      "applications/org.kicad.pcbnew.desktop" = hidden "KiCad PCBNew";
+    };
   };
 }

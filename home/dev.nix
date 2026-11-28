@@ -1,4 +1,4 @@
-# Research and writing toolchains: Python, Julia, LaTeX, presenterm
+# Research and writing tools: Python, Julia, LaTeX, presenterm
 {
   lib,
   pkgs,
