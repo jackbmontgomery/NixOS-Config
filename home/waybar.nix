@@ -123,10 +123,10 @@ in {
 
         network = {
           tooltip = false;
-          format = "󰖩 ";
+          format = "󰖪  off";
           format-wifi = "󱚽  {essid}";
           format-ethernet = "󰈀  wired";
-          format-disconnected = "󰖪  off";
+          format-disconnected = "󰖩 ";
           on-click = "${wifi-toggle}";
           on-click-right = "nm-connection-editor";
         };
