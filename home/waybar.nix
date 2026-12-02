@@ -123,6 +123,7 @@ in {
 
         network = {
           tooltip = false;
+          format = "󰖩 ";
           format-wifi = "󱚽  {essid}";
           format-ethernet = "󰈀  wired";
           format-disconnected = "󰖪  off";
