@@ -72,7 +72,7 @@ in {
       bind =
         [
           # Apps
-          (bind "SUPER + T" (exec "kitty"))
+          (bind "SUPER + T" (exec "foot"))
           (bind "SUPER + B" (exec "zen-beta"))
           (bind "SUPER + N" (exec "obsidian"))
           (bind "SUPER + E" (exec "thunar"))

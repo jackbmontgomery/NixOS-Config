@@ -13,7 +13,6 @@
     '';
   };
 
-  # Serialised launch so mashing the keybind can't open two instances
   wofi-open = pkgs.writeShellScriptBin "wofi-open" ''
     exec 9>"''${XDG_RUNTIME_DIR:-/tmp}/wofi.lock"
     if ! ${pkgs.util-linux}/bin/flock -n 9; then
@@ -128,7 +127,7 @@ in {
       show = "drun";
       prompt = "...";
       layer = "top";
-      term = "kitty";
+      term = "foot";
       normal_window = true;
       width = 700;
       height = 250;
@@ -199,28 +198,27 @@ in {
     '';
   };
   xdg = {
-    dataFile."xfce4/helpers/kitty.desktop".text = ''
+    dataFile."xfce4/helpers/foot.desktop".text = ''
       [Desktop Entry]
       Version=1.0
       Type=X-XFCE-Helper
       Encoding=UTF-8
       NoDisplay=true
-      Name=Kitty
-      Icon=kitty
+      Name=Foot
+      Icon=foot
       X-XFCE-Category=TerminalEmulator
-      X-XFCE-Binaries=kitty;
-      X-XFCE-Commands=kitty;
-      X-XFCE-CommandsWithParameter=kitty -e %s;
+      X-XFCE-Binaries=foot;
+      X-XFCE-Commands=foot;
+      X-XFCE-CommandsWithParameter=foot %s;
     '';
 
     configFile."xfce4/helpers.rc".text = ''
-      TerminalEmulator=kitty
+      TerminalEmulator=foot
     '';
 
     # Hide unwanted launcher entries by overriding them in the applications
     # dir (~/.local/share/applications).
     dataFile = {
-      "applications/kitty-open.desktop" = hidden "kitty URL Launcher";
       "applications/btop.desktop" = hidden "btop";
       "applications/org.freedesktop.Xwayland.desktop" = hidden "Xwayland";
       "applications/xdg-desktop-portal-gtk.desktop" = hidden "Portal";
