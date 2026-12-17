@@ -219,6 +219,8 @@ in {
     # Hide unwanted launcher entries by overriding them in the applications
     # dir (~/.local/share/applications).
     dataFile = {
+      "applications/foot-server.desktop" = hidden "Foot Server";
+      "applications/footclient.desktop" = hidden "Foot Client";
       "applications/btop.desktop" = hidden "btop";
       "applications/org.freedesktop.Xwayland.desktop" = hidden "Xwayland";
       "applications/xdg-desktop-portal-gtk.desktop" = hidden "Portal";
