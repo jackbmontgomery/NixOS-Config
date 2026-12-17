@@ -149,7 +149,7 @@ in {
       terminal = "screen-256color";
       baseIndex = 1;
       escapeTime = 0;
-      historyLimit = 1000000;
+      historyLimit = 10000;
       focusEvents = true;
       keyMode = "vi";
       mouse = true;
