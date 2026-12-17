@@ -1,4 +1,3 @@
-# Research and writing tools: Python, Julia, LaTeX, presenterm
 {
   lib,
   pkgs,

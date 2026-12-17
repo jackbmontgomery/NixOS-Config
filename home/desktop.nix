@@ -1,5 +1,3 @@
-# Desktop environment: theming, notifications, launcher, file manager
-# and launcher-entry
 {
   config,
   pkgs,

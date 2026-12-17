@@ -66,6 +66,24 @@ in {
       '';
     };
 
+    foot = {
+      enable = true;
+
+      server.enable = true;
+      settings = {
+        scrollback = {
+          lines = 10000;
+        };
+        cursor = {
+          style = "beam";
+          blink = "yes";
+        };
+        colors = {
+          alpha = "0.92";
+        };
+      };
+    };
+
     zsh = {
       enable = true;
       enableCompletion = true;

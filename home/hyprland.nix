@@ -1,4 +1,3 @@
-# Hyprland, plus hypridle and hyprlock
 {
   config,
   pkgs,
