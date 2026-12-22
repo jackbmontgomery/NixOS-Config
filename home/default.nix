@@ -45,7 +45,6 @@
     gcc
     cmake
     gnumake
-    claude-code
   ];
 
   home.file."Wallpapers".source = ../wallpapers;
