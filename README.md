@@ -10,12 +10,11 @@ This is based on the NixOS-Config from
 ```text
 flake.nix
 hosts/<name>/
-  default.nix           system entry: hardware quirks for this machine only
+  default.nix           system entry
   home.nix              home-manager entry
   hardware-configuration.nix
-modules/                shared system config (core, boot, desktop, network, stylix)
-home/                   home-manager modules (terminal, desktop, hyprland,
-                        waybar, dev, apps, nvim/)
+modules/                shared system config
+home/                   home-manager modules 
 ```
 
 ## Fresh Install Checklist

@@ -193,9 +193,6 @@ in {
 
         bind c new-window -c "#{pane_current_path}"
 
-        # Splits open in the current pane's directory.
-        # | and - are mnemonic for the resulting divider; \ and _ are the
-        # unshifted/shifted aliases so either key works without thinking.
         unbind '"'
         unbind %
         bind | split-window -h -c "#{pane_current_path}"
@@ -218,7 +215,6 @@ in {
 
         bind p run-shell "tmux has-session -t personal 2>/dev/null && tmux switch-client -t personal || (tmux new-session -ds personal -c ~/Personal && tmux switch-client -t personal)"
 
-        # Copy mode
         bind-key -T copy-mode-vi 'v' send -X begin-selection
         bind-key -T copy-mode-vi 'y' send-keys -X copy-pipe-and-cancel "${pkgs.wl-clipboard}/bin/wl-copy"
         unbind -T copy-mode-vi MouseDragEnd1Pane
