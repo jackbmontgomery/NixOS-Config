@@ -53,7 +53,7 @@ in {
         };
         cursor = {
           style = "beam";
-          blink = "yes";
+          blink = "no";
         };
         colors = {
           alpha = "0.92";
