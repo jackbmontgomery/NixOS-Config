@@ -138,14 +138,14 @@ in {
         {
           plugin = resurrect;
           extraConfig = ''
-            set -g @resurrect-capture-pane-contents 'on'
+            # set -g @resurrect-capture-pane-contents 'on'
           '';
         }
         {
           plugin = continuum;
           extraConfig = ''
-            set -g status-right ""
-            set -g @continuum-restore 'on'
+            # set -g status-right ""
+            # set -g @continuum-restore 'on'
           '';
         }
       ];
